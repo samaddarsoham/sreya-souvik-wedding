@@ -1,475 +1,155 @@
-/*
- * WEDDING CONFIGURATION
- * Replace media paths here only. Add your photographs to the matching folders;
- * the galleries intentionally contain exactly six slots each.
- */
-const weddingConfig = {
-  couple: { bride: "Sreya", groom: "Souvik" },
-  media: {
-    // Replace these six files with the Registry Ceremony photographs.
-    registry: [
-      "assets/images/registry/registry-1.jpg",
-      "assets/images/registry/registry-2.jpg",
-      "assets/images/registry/registry-3.jpg",
-      "assets/images/registry/registry-4.jpg",
-      "assets/images/registry/registry-5.jpg",
-      "assets/images/registry/registry-6.jpg"
-    ],
-    // Replace this portrait video with the Ring Ceremony film (9:16 MP4).
-    ringVideo: "assets/videos/ring-ceremony.mp4",
-    // Replace these six files with the Ring Ceremony photographs.
-    ringGallery: [
-      "assets/images/ring/ring-1.jpg",
-      "assets/images/ring/ring-2.jpg",
-      "assets/images/ring/ring-3.jpg",
-      "assets/images/ring/ring-4.jpg",
-      "assets/images/ring/ring-5.jpg",
-      "assets/images/ring/ring-6.jpg"
-    ],
-    // Optional. Music stays unavailable/hidden if this file is not present.
-    music: "assets/music/wedding-theme.mp3"
-  },
-  events: [
-    {
-      id: "registry", chapter: "01 / THE FIRST PROMISE", theme: "registry",
-      title: "THE BEGINNING OF FOREVER", bengali: "শুভ সূচনা", date: "26 October 2026",
-      dateDisplay: "26 OCTOBER 2026", description: "Every beautiful journey begins with a promise. On 26 October 2026, Sreya and Souvik began their journey together with their Registry Ceremony.",
-      story: "A promise becomes the first page: two lives, one beginning, and a story ready to unfold.",
-      gallery: "registry", galleryTitle: "A DAY TO REMEMBER", galleryBengali: "শুভ সূচনার কিছু মুহূর্ত"
-    },
-    {
-      id: "ring", chapter: "02 / A PROMISE IN GOLD", theme: "ring",
-      title: "A PROMISE SEALED IN GOLD", bengali: "আংটি বদলের মুহূর্ত", date: "18 November 2026",
-      dateDisplay: "18 NOVEMBER 2026", venue: "Bonobithi Resort, Ghatakpukur",
-      description: "An evening of promises, smiles, celebrations, and beautiful memories. The Ring Ceremony of Sreya and Souvik was celebrated at Bonobithi Resort, Ghatakpukur.",
-      story: "The promise catches the light. An evening of smiles and celebration gives this story its next golden chapter.",
-      video: true, gallery: "ringGallery", galleryTitle: "MOMENTS FROM THAT DAY", galleryBengali: "সেই দিনের কিছু সুন্দর মুহূর্ত"
-    },
-    {
-      id: "aiburobhaat", chapter: "03 / A TASTE OF HOME", theme: "aiburobhaat",
-      title: "THE FLAVOURS OF TRADITION", bengali: "আইবুড়োভাত", date: "28 January 2027", dateDisplay: "28 JANUARY 2027", time: "12:00 PM onwards",
-      description: "A celebration of cherished traditions, delicious Bengali delicacies, laughter, and the warmth of family.",
-      story: "The next page is shared around familiar flavours, treasured traditions, and the warmth of family."
-    },
-    {
-      id: "mehendi", chapter: "04 / COLOUR ME LOVE", theme: "mehendi",
-      title: "PAINTED IN THE HUES OF LOVE", bengali: "মেহেন্দি", date: "28 January 2027", dateDisplay: "28 JANUARY 2027", time: "4:00 PM onwards",
-      description: "An afternoon filled with beautiful henna designs, music, colours, laughter, and endless celebrations.", announcement: "MEHENDI ARTISTS WILL BE AVAILABLE.",
-      story: "Colour finds its way into the celebration: patterns, music, laughter, and hands adorned in henna."
-    },
-    {
-      id: "bridehi", chapter: "05 / BLESSINGS BEFORE THE BEGINNING", theme: "bridehi",
-      title: "BLESSINGS BEFORE THE BEGINNING", bengali: "বৃদ্ধি", date: "29 January 2027", dateDisplay: "29 JANUARY 2027", time: "8:00 PM onwards",
-      description: "A beautiful traditional Bengali wedding ritual filled with blessings, family traditions, and heartfelt wishes for the journey ahead.",
-      story: "Before the wedding, a moment for blessings—tradition holding space for all that lies ahead."
-    },
-    {
-      id: "haldi", chapter: "06 / WRAPPED IN SUNSHINE", theme: "haldi",
-      title: "WRAPPED IN SUNSHINE", bengali: "গায়ে হলুদ", date: "29 January 2027", dateDisplay: "29 JANUARY 2027", time: "10:00 AM onwards",
-      description: "A joyful celebration of sunshine, turmeric, laughter, blessings, and the vibrant colours of Bengali wedding traditions.",
-      story: "Sunshine, turmeric, and blessings brighten the way toward the most-awaited promise."
-    },
-    {
-      id: "wedding", chapter: "07 / THE GRAND CELEBRATION", theme: "wedding",
-      title: "THE BEGINNING OF FOREVER", bengali: "শুভ বিবাহ", date: "29 January 2027", dateDisplay: "29 JANUARY 2027", time: "6:30 PM onwards",
-      venue: "Satyajit Ray Park", address: "Baishnabghata Patuli Township", maps: "https://www.google.com/maps/search/?api=1&query=Satyajit+Ray+Park+Baishnabghata+Patuli+Township+Kolkata+West+Bengal",
-      description: "Two hearts, two families, and one beautiful promise for a lifetime.",
-      story: "Here the chapters meet: two hearts, two families, and one beautiful promise for a lifetime."
-    },
-    {
-      id: "reception", chapter: "08 / AN EVENING OF ELEGANCE", theme: "reception",
-      title: "AN EVENING OF ELEGANCE", bengali: "শুভ বিবাহোত্তর সংবর্ধনা", date: "31 January 2027", dateDisplay: "31 JANUARY 2027", time: "7:00 PM onwards",
-      venue: "Bali Deshbandhu Club", address: "368 GT Road, Bali, Howrah, West Bengal 711201.", maps: "https://www.google.com/maps/search/?api=1&query=Bali+Deshbandhu+Club+368+GT+Road+Bali+Howrah+West+Bengal+711201",
-      description: "A beautiful evening of celebration, togetherness, heartfelt wishes, and unforgettable memories as family and friends come together to celebrate Sreya and Souvik.",
-      story: "The vows become a celebration—one evening to gather, share heartfelt wishes, and carry these memories forward."
-    }
-  ]
+/* MEDIA: replace files here. */
+// SONG PLACEHOLDER: put your track at this path.
+const SONG = "assets/music/song.mp3";
+// Background photos (Wikimedia Commons). Swap any value for your own path, e.g. "assets/bg/haldi.webp"
+const BACKGROUNDS = {
+  registry: "Wedding and Engagement Rings 2151px.jpg",
+  ring: "Wedding ring with heart shadow.jpg",
+  aiburobhaat: "Bengali Aiburo Bhaat Thali, Own Home, Kolkata, West Bengal.jpg",
+  mehendi: "Front and back hand mehendi design.jpg",
+  briddhi: "Fruits of a wedding ceremony by ROY.jpg",
+  haldi: "Gaye Halud Decoration.JPG",
+  wedding: "Bengali Hindu wedding DSCN1106 08.jpg",
+  reception: "Chandelier about 1700 - Getty collection 88.DH.17.jpg"
 };
+const commons = "https://commons.wikimedia.org/wiki/";
+const src = f => f.includes("/") ? f : `${commons}Special:FilePath/${encodeURIComponent(f)}?width=800`;
+const photos = (folder, name) => [1,2,3,4,5,6].map(n => `assets/images/${folder}/${name}-${n}.jpg`);
+const video = name => `assets/videos/${name}.mp4`;
+const maps = q => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
 
-const $ = (selector, root = document) => root.querySelector(selector);
-const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
-const escapeHTML = (value) => String(value).replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
-const mediaUrl = (path) => encodeURI(path);
+// id, menu label, title, Bengali, when, text, colour 1, colour 2, petal, extras
+const chapters = [
+  ["us","Us","A little glimpse of us","আমরা","","Small moments, kept close.","#3d0a12","#3d0a12","#f4b6c2",{photos:photos("us","us")}],
+  ["registry","Registry","The first signature","শুভ সূচনা","26 October 2026","One promise, written down. The story begins.","#4a2c0c","#4a2c0c","#b3172f",{photos:photos("registry","registry")}],
+  ["ring","Ring","A promise in gold","আংটি বদল","18 November 2026<br>Bonobithi Resort, Ghatakpukur","An evening when the promise caught the light.","#2e0d22","#2e0d22","#e2bd72",{film:video("ring-ceremony"),heading:"Some Moments from That Day",photos:photos("ring","ring")}],
+  ["aiburobhaat","Aiburobhaat","A taste of home","আইবুড়োভাত","28 January 2027<br>12:00 PM onwards","A feast of family favourites, sweets and laughter.","#40200a","#40200a","#a3202f",{}],
+  ["mehendi","Mehendi","Hues of love","মেহেন্দি","28 January 2027<br>4:00 PM onwards","Patterns bloom on every palm. Mehendi artists will be available.","#0c2e20","#0c2e20","#9fce6a",{}],
+  ["briddhi","Briddhi","Blessings first","বৃদ্ধি","29 January 2027<br>8:00 AM onwards","Lamps, alpana and the blessings of those who came before.","#4d0910","#4d0910","#fff4dc",{}],
+  ["haldi","Haldi","Wrapped in sunshine","গায়ে হলুদ","29 January 2027<br>10:00 AM onwards","Turmeric, marigolds and a morning full of colour.","#5a2e00","#5a2e00","#fff1a8",{}],
+  ["wedding","Wedding","The grand wedding","শুভ বিবাহ","29 January 2027<br>6:30 PM onwards<br>Satyajit Ray Park, Baishnabghata Patuli Township","Conch shells, the sacred fire and two lives become one.","#52050f","#52050f","#ffcf5c",{map:maps("Satyajit Ray Park, Baishnabghata Patuli Township, Kolkata")}],
+  ["reception","Reception","An evening of elegance","বউভাত ও সংবর্ধনা","31 January 2027<br>7:00 PM onwards<br>Bali Deshbandhu Club, 368 GT Road, Bali, Howrah 711201","Come celebrate under soft lights and flowers.","#3f1c26","#3f1c26","#fff9ef",{map:maps("Bali Deshbandhu Club, 368 GT Road, Bali, Howrah 711201")}]
+];
 
-function renderEvent(event) {
-  const isGalleryEvent = Boolean(event.gallery);
-  const infoLines = [event.venue, event.address].filter(Boolean).map(escapeHTML).join("<br>");
-  const timeLine = event.time ? `<p class="card-time">${escapeHTML(event.time.toUpperCase())}</p>` : "";
-  const infoCard = `<div class="info-card reveal"><div class="card-date">${escapeHTML(event.dateDisplay)}</div>${timeLine}${infoLines ? `<p class="card-venue">${infoLines}</p>` : ""}${event.announcement ? `<p class="card-time">${escapeHTML(event.announcement)}</p>` : ""}${event.maps ? `<a class="maps-link" href="${escapeHTML(event.maps)}" target="_blank" rel="noopener noreferrer">${event.id === "wedding" ? "VIEW WEDDING VENUE" : "VIEW RECEPTION VENUE"}</a>` : ""}</div>`;
-  const gallery = isGalleryEvent ? `<div class="event-gallery-wrap reveal"><div class="gallery-heading"><h3>${escapeHTML(event.galleryTitle)}</h3><p class="bengali" lang="bn">${escapeHTML(event.galleryBengali)}</p></div><div class="photo-gallery" data-gallery="${escapeHTML(event.gallery)}" aria-label="${escapeHTML(event.galleryTitle)} photographs"></div></div>` : "";
-  const video = event.video ? `<div class="video-feature reveal"><div class="video-frame"><video class="ring-video" playsinline muted loop preload="metadata" aria-label="Ring ceremony portrait film"></video><button class="video-controls" type="button" aria-label="Play ring ceremony video">▶</button></div><p class="video-caption">A LITTLE FILM OF A VERY BIG PROMISE</p></div>` : "";
-  const copy = `<div class="event-copy"><header class="event-head reveal"><p class="event-kicker">${escapeHTML(event.chapter)}</p><h2 id="${event.id}-heading">${escapeHTML(event.title)}</h2><p class="bengali" lang="bn">${escapeHTML(event.bengali)}</p><p class="event-date-line">${escapeHTML(event.dateDisplay)}${event.time ? ` &nbsp;·&nbsp; ${escapeHTML(event.time.toUpperCase())}` : ""}</p><p class="event-description">${escapeHTML(event.description)}</p></header>${infoCard}</div>`;
-  let content;
-  if (event.id === "registry") content = `<div class="event-layout">${copy}${gallery}</div>`;
-  else if (event.id === "ring") content = `<div class="event-layout">${copy}${video}</div>${gallery}`;
-  else content = `<div class="section-inner">${copy}</div>`;
-  return `<section class="event-section event-section--${event.theme}" id="${event.id}" aria-labelledby="${event.id}-heading"><div class="chapter-seal" aria-hidden="true"><span>${event.chapter.slice(0, 2)}</span><i>✺</i></div><div class="section-inner">${content}</div></section><aside class="story-bridge" aria-label="Chapter transition"><span class="story-bridge-index">${escapeHTML(event.chapter.split(" / ")[0])}</span><span class="story-bridge-ornament" aria-hidden="true">❋</span><p class="story-bridge-copy">${escapeHTML(event.story)}</p><span class="story-bridge-tail" aria-hidden="true"></span></aside>`;
-}
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-function mountEvents() {
-  const root = $("#events-root");
-  root.innerHTML = weddingConfig.events.map(renderEvent).join("");
-  $$("[data-gallery]").forEach((galleryEl) => {
-    const paths = weddingConfig.media[galleryEl.dataset.gallery] || [];
-    const buttons = paths.slice(0, 6).map((path, index) => {
-      const button = document.createElement("button");
-      button.type = "button";
-      button.className = "gallery-item";
-      button.setAttribute("aria-label", `Open ${galleryEl.getAttribute("aria-label")} photograph ${index + 1}`);
-      button.dataset.src = path;
-      button.dataset.caption = `${galleryEl.getAttribute("aria-label")} · ${String(index + 1).padStart(2, "0")}`;
-      const image = document.createElement("img");
-      image.src = mediaUrl(path);
-      image.alt = `${galleryEl.getAttribute("aria-label")} photograph ${index + 1}`;
-      image.loading = "lazy";
-      image.decoding = "async";
-      image.addEventListener("error", () => button.classList.add("is-missing"), { once: true });
-      const placeholder = document.createElement("span");
-      placeholder.className = "gallery-placeholder";
-      placeholder.innerHTML = `<span>PHOTOGRAPH ${String(index + 1).padStart(2, "0")}</span>`;
-      button.append(image, placeholder);
-      return button;
-    });
-    galleryEl.replaceChildren(...buttons);
+$("main").innerHTML = chapters.map(([id,, title, bn, when, text, a, b, petal, x]) => `
+<section class="ch" id="${id}" data-petal="${petal}" style="--a:${a};--b:${b};${x.ink ? `--ink:${x.ink}` : ""}">
+  <div class="bg">${BACKGROUNDS[id] ? `<img src="${src(BACKGROUNDS[id])}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ""}</div>
+  <p class="drift" lang="bn" aria-hidden="true">${bn}</p>
+  <div class="copy"><h2>${title}</h2>${when ? `<p class="when">${when}</p>` : ""}<p>${text}</p>${x.map ? `<a class="btn" href="${x.map}" target="_blank" rel="noopener">Open in Google Maps</a>` : ""}</div>
+  ${x.film ? `<video class="film" muted loop playsinline preload="none" data-src="${x.film}" aria-label="Ring ceremony film, tap to enlarge"></video>` : ""}
+  ${x.heading ? `<h3>${x.heading}</h3>` : ""}
+  ${x.photos ? `<div class="strip">${x.photos.map((p, i) => `<button type="button" data-full="${p}"><img src="${p}" alt="Photograph ${i + 1}" loading="lazy"></button>`).join("")}</div>` : ""}
+</section>`).join("");
+document.addEventListener("error", e => { if (e.target.matches?.(".strip img")) e.target.replaceWith("Your photo"); }, true);
+
+/* Endless photo ribbons: always moving, tap to open */
+$$(".strip").forEach(strip => {
+  const track = document.createElement("div");
+  track.className = "track";
+  track.append(...strip.children);
+  [...track.children].forEach(c => track.append(c.cloneNode(true)));
+  strip.append(track);
+});
+
+/* Fullscreen photo and film */
+const dialog = $("dialog"), view = $("div", dialog);
+document.addEventListener("click", e => {
+  const photo = e.target.closest("[data-full]"), film = e.target.closest(".film");
+  if (photo) view.innerHTML = `<img src="${photo.dataset.full}" alt="Photograph">`;
+  else if (film) view.innerHTML = `<video src="${film.dataset.src}" controls autoplay playsinline></video>`;
+  else return;
+  dialog.showModal();
+});
+$("button", dialog).onclick = () => dialog.close();
+dialog.onclose = () => view.innerHTML = "";
+
+/* Lazy video */
+const films = new IntersectionObserver(list => list.forEach(({ target: v, isIntersecting }) => {
+  if (!isIntersecting) return v.pause();
+  if (!v.src) v.src = v.dataset.src;
+  if (!calm) v.play().catch(() => {});
+}));
+$$("video[data-src]").forEach(v => { v.onloadeddata = () => v.classList.add("on"); films.observe(v); });
+
+/* Chapter dock and petal colour */
+const dock = $(".dock");
+dock.innerHTML = chapters.map(([id, label]) => `<a href="#${id}">${label}</a>`).join("");
+const spy = new IntersectionObserver(list => list.forEach(({ target, isIntersecting }) => {
+  if (!isIntersecting) return;
+  document.documentElement.style.setProperty("--petal", target.dataset.petal);
+  $$("a", dock).forEach(a => {
+    const on = a.hash === "#" + target.id;
+    a.classList.toggle("on", on);
+    if (on) dock.scrollTo({ left: a.offsetLeft - dock.clientWidth / 2 + a.offsetWidth / 2, behavior: "smooth" });
   });
-  const ringVideo = $(".ring-video");
-  if (ringVideo) {
-    ringVideo.setAttribute("playsinline", "");
-    ringVideo.setAttribute("webkit-playsinline", "");
-    ringVideo.muted = true;
-    ringVideo.loop = true;
-    ringVideo.preload = "metadata";
-    ringVideo.controls = false;
-    ringVideo.src = mediaUrl(weddingConfig.media.ringVideo);
-    ringVideo.load();
-    ringVideo.addEventListener("loadedmetadata", () => {
-      ringVideo.closest(".video-frame")?.classList.add("is-ready");
-    }, { once: true });
-    ringVideo.addEventListener("loadeddata", () => {
-      ringVideo.closest(".video-frame")?.classList.add("has-frame");
-    }, { once: true });
-    ringVideo.addEventListener("error", () => {
-      const frame = ringVideo.closest(".video-frame");
-      if (frame && ringVideo.error?.code !== MediaError.MEDIA_ERR_ABORTED) {
-        frame.classList.remove("is-ready", "has-frame");
-        frame.classList.add("has-error");
-        let fallback = frame.querySelector(".video-fallback");
-        if (!fallback) {
-          fallback = document.createElement("div");
-          fallback.className = "video-fallback";
-          fallback.setAttribute("role", "status");
-          fallback.innerHTML = '<b>✧</b><span>THE RING CEREMONY FILM</span><span>OPEN THIS PAGE WITH A LOCAL WEB SERVER TO PLAY VIDEO</span><button class="video-retry" type="button">TRY AGAIN</button>';
-          frame.append(fallback);
-          fallback.querySelector(".video-retry").addEventListener("click", () => {
-            ringVideo.pause();
-            ringVideo.load();
-            fallback.remove();
-            frame.classList.remove("has-error");
-            frame.querySelector(".video-controls").hidden = false;
-          });
-        }
-        frame.querySelector(".video-controls").hidden = true;
-      }
-    });
-    ringVideo.addEventListener("stalled", () => ringVideo.load(), { once: true });
+}), { rootMargin: "-45% 0px -50% 0px" });
+$$(".ch").forEach(s => spy.observe(s));
+
+for (let i = 0; i < 16; i++) {
+  const p = document.createElement("i");
+  p.style.cssText = `left:${Math.random() * 100}%;animation-duration:${7 + Math.random() * 8}s;animation-delay:-${Math.random() * 12}s`;
+  $(".petals").append(p);
+}
+
+/* Red thread draws with the journey */
+const draw = () => document.documentElement.style.setProperty("--left", 1 - scrollY / (document.documentElement.scrollHeight - innerHeight));
+addEventListener("scroll", draw, { passive: true }); draw();
+
+/* Flowing motion */
+if (!calm && window.gsap && window.ScrollTrigger) {
+  gsap.registerPlugin(ScrollTrigger);
+  if (window.Lenis) {
+    const lenis = new Lenis({ anchors: true, lerp: .08 });
+    lenis.on("scroll", ScrollTrigger.update);
+    gsap.ticker.add(t => lenis.raf(t * 1000));
   }
-}
-
-function setupLoaderAndHero() {
-  const loader = $(".loader");
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (!reducedMotion && window.gsap) {
-    gsap.fromTo(".loader-names b", { y: 28, opacity: 0, rotateX: -45 }, { y: 0, opacity: 1, rotateX: 0, duration: .75, stagger: .18, ease: "back.out(1.6)", delay: .08 });
-    gsap.fromTo(".loader-seal", { scale: .3, rotation: -75, opacity: 0 }, { scale: 1, rotation: 0, opacity: 1, duration: 1, ease: "back.out(2)", delay: .2 });
-    gsap.fromTo(".loader-note", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: .45, delay: .55 });
-  }
-  const finish = () => {
-    document.body.classList.remove("is-loading");
-    loader?.classList.add("is-done");
-    if (window.gsap && !reducedMotion) {
-      gsap.fromTo(".hero-door", { scaleX: 1 }, { scaleX: 0, duration: 1.2, stagger: .08, ease: "power4.inOut", delay: .1, transformOrigin: (index) => index ? "right center" : "left center" });
-      gsap.fromTo(".hero-letter", { yPercent: 125, opacity: 0, rotateX: 48 }, { yPercent: 0, opacity: 1, rotateX: 0, duration: .9, stagger: { each: .045, from: "center" }, ease: "power4.out", delay: .32 });
-      gsap.fromTo(".hero-ornament", { scaleX: .25, opacity: 0 }, { scaleX: 1, opacity: 1, duration: .8, ease: "power3.out", delay: .45 });
-      gsap.fromTo(".hero-alpana", { rotation: -18, scale: .82, opacity: 0 }, { rotation: 0, scale: 1, opacity: 1, duration: 1.7, ease: "power3.out", delay: .28 });
-      gsap.fromTo(".hero-eyebrow, .hero-bengali, .hero-subtitle, .scroll-cue", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: .75, stagger: .12, ease: "power2.out", delay: .65 });
-    }
-    window.setTimeout(() => loader?.remove(), 650);
-  };
-  if (document.readyState === "complete") window.setTimeout(finish, 100);
-  else window.addEventListener("load", () => window.setTimeout(finish, 120), { once: true });
-  window.setTimeout(finish, 1800);
-}
-
-function setupNavigation() {
-  const toggle = $(".menu-toggle");
-  const nav = $(".site-nav");
-  const closeMenu = () => { toggle?.setAttribute("aria-expanded", "false"); toggle?.setAttribute("aria-label", "Open navigation"); nav?.classList.remove("is-open"); };
-  toggle?.addEventListener("click", () => {
-    const open = toggle.getAttribute("aria-expanded") !== "true";
-    toggle.setAttribute("aria-expanded", String(open));
-    toggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
-    nav.classList.toggle("is-open", open);
-  });
-  $$(".site-nav a").forEach((link) => link.addEventListener("click", closeMenu));
-  document.addEventListener("keydown", (event) => { if (event.key === "Escape") closeMenu(); });
-  const sections = weddingConfig.events.map(({ id }) => document.getElementById(id)).filter(Boolean);
-  if ("IntersectionObserver" in window) {
-    const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      $$(".site-nav a").forEach((link) => link.classList.toggle("active", link.hash === `#${entry.target.id}`));
-    }), { rootMargin: "-35% 0px -55% 0px" });
-    sections.forEach((section) => observer.observe(section));
-  }
-}
-
-function setupScrollFeatures() {
-  const progress = $(".scroll-progress span");
-  const topButton = $(".to-top");
-  let ticking = false;
-  const update = () => {
-    const max = document.documentElement.scrollHeight - window.innerHeight;
-    progress.style.width = `${max > 0 ? Math.min(100, (window.scrollY / max) * 100) : 0}%`;
-    topButton.classList.toggle("is-visible", window.scrollY > window.innerHeight * .7);
-    ticking = false;
-  };
-  window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
-  window.addEventListener("resize", update, { passive: true });
-  topButton.addEventListener("click", () => window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }));
-  update();
-}
-
-function setupRevealAnimations() {
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  document.documentElement.classList.add("js-motion");
-  const reveals = $$(".reveal");
-  if (window.gsap && window.ScrollTrigger) {
-    gsap.registerPlugin(ScrollTrigger);
-    const intro = gsap.timeline({ scrollTrigger: { trigger: ".chapter-intro", start: "top 78%", once: true } });
-    intro.fromTo(".chapter-intro .eyebrow", { y: 16, opacity: 0, letterSpacing: ".42em" }, { y: 0, opacity: 1, letterSpacing: ".22em", duration: .65, ease: "power2.out" })
-      .fromTo(".chapter-intro h2", { y: 46, opacity: 0, clipPath: "inset(0 0 42% 0)" }, { y: 0, opacity: 1, clipPath: "inset(0 0 0% 0)", duration: .9, ease: "power3.out" }, "-=.22")
-      .fromTo(".chapter-intro .bengali, .intro-copy, .chapter-rule", { y: 14, opacity: 0, scale: .96 }, { y: 0, opacity: 1, scale: 1, duration: .55, stagger: .12, ease: "power2.out" }, "-=.35");
-    gsap.utils.toArray(".reveal:not(.event-head):not(.info-card)").forEach((element) => {
-      gsap.fromTo(element, { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: .8, ease: "power2.out", scrollTrigger: { trigger: element, start: "top 88%", once: true } });
-    });
-    gsap.utils.toArray(".event-section").forEach((section) => {
-      const heading = section.querySelector(".event-head");
-      if (!heading) return;
-      const chapter = gsap.timeline({ scrollTrigger: { trigger: heading, start: "top 84%", once: true } });
-      chapter.fromTo(heading, { y: 22, opacity: 0 }, { y: 0, opacity: 1, duration: .6, ease: "power2.out" })
-        .fromTo(heading.querySelector("h2"), { y: 24, clipPath: "inset(0 0 65% 0)" }, { y: 0, clipPath: "inset(0 0 0% 0)", duration: .8, ease: "power3.out" }, "-=.25")
-        .fromTo(heading.querySelectorAll(".bengali, .event-date-line, .event-description"), { y: 13, opacity: 0 }, { y: 0, opacity: 1, duration: .55, stagger: .09, ease: "power2.out" }, "-=.3")
-        .fromTo(section.querySelector(".chapter-seal"), { rotation: -45, scale: .55, opacity: 0 }, { rotation: 0, scale: 1, opacity: 1, duration: .85, ease: "back.out(1.6)" }, "-=.75");
-    });
-    gsap.utils.toArray(".info-card").forEach((card) => gsap.fromTo(card, { y: 25, rotateX: -8, opacity: 0, transformPerspective: 800 }, { y: 0, rotateX: 0, opacity: 1, duration: .8, ease: "back.out(1.25)", scrollTrigger: { trigger: card, start: "top 90%", once: true } }));
-    gsap.utils.toArray(".gallery-item").forEach((item, index) => {
-      const image = item.querySelector("img");
-      const photo = gsap.timeline({ scrollTrigger: { trigger: item, start: "top 92%", once: true } });
-      photo.fromTo(item, { y: 24, opacity: 0, rotateZ: index % 2 ? 1 : -1 }, { y: 0, opacity: 1, rotateZ: 0, duration: .7, delay: (index % 3) * .06, ease: "power3.out" })
-        .fromTo(image, { scale: 1.13, clipPath: "inset(12% 8% 12% 8%)" }, { scale: 1, clipPath: "inset(0% 0% 0% 0%)", duration: .85, ease: "power3.out" }, "<");
-    });
-    gsap.utils.toArray(".story-bridge").forEach((element, index) => {
-      const story = gsap.timeline({ scrollTrigger: { trigger: element, start: "top 86%", once: true } });
-      story.fromTo(element.querySelector(".story-bridge-index"), { x: index % 2 ? 20 : -20, opacity: 0 }, { x: 0, opacity: 1, duration: .55, ease: "power2.out" })
-        .fromTo(element.querySelector(".story-bridge-ornament"), { rotation: -90, scale: .55 }, { rotation: 0, scale: 1, duration: .7, ease: "back.out(1.5)" }, "-=.35")
-        .fromTo(element.querySelector(".story-bridge-copy"), { y: 30, opacity: 0, clipPath: "inset(0 0 35% 0)" }, { y: 0, opacity: 1, clipPath: "inset(0 0 0% 0)", duration: .9, ease: "power3.out" }, "-=.3");
-    });
-    gsap.utils.toArray(".event-section--wedding").forEach((element) => gsap.fromTo(element, { backgroundPosition: "50% 8%" }, { backgroundPosition: "50% 42%", ease: "none", scrollTrigger: { trigger: element, start: "top bottom", end: "bottom top", scrub: .6 } }));
-  } else if ("IntersectionObserver" in window) {
-    const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
-      if (entry.isIntersecting) { entry.target.classList.add("is-revealed"); observer.unobserve(entry.target); }
-    }), { threshold: .12, rootMargin: "0px 0px -30px 0px" });
-    reveals.forEach((element) => observer.observe(element));
-  } else reveals.forEach((element) => element.classList.add("is-revealed"));
-}
-
-function splitHeroNames() {
-  const names = $$("#hero-title > span");
-  names.forEach((name) => {
-    const text = name.textContent.trim();
-    name.setAttribute("aria-hidden", "true");
-    name.replaceChildren(...Array.from(text).map((letter) => {
-      const span = document.createElement("span");
-      span.className = "hero-letter";
-      span.textContent = letter;
-      return span;
-    }));
-  });
-  $("#hero-title").setAttribute("aria-label", `${weddingConfig.couple.bride} weds ${weddingConfig.couple.groom}`);
-}
-
-function setupInteractionEffects() {
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  document.addEventListener("click", (event) => {
-    const target = event.target.closest("a, button");
-    if (!target || target.matches(":disabled")) return;
-    const bounds = target.getBoundingClientRect();
-    const pointX = event.detail ? event.clientX : bounds.left + bounds.width / 2;
-    const pointY = event.detail ? event.clientY : bounds.top + bounds.height / 2;
-    for (let index = 0; index < 7; index += 1) {
-      const spark = document.createElement("i");
-      const angle = (Math.PI * 2 * index) / 7 + Math.random() * .28;
-      const distance = 20 + Math.random() * 28;
-      spark.className = "click-spark";
-      spark.style.left = `${pointX}px`;
-      spark.style.top = `${pointY}px`;
-      document.body.append(spark);
-      const animation = spark.animate([
-        { opacity: 0, transform: "translate(-50%, -50%) scale(.25) rotate(0deg)" },
-        { opacity: 1, offset: .18 },
-        { opacity: 0, transform: `translate(calc(-50% + ${Math.cos(angle) * distance}px), calc(-50% + ${Math.sin(angle) * distance}px)) scale(0) rotate(145deg)` }
-      ], { duration: 620 + Math.random() * 180, easing: "cubic-bezier(.16,.7,.25,1)" });
-      animation.onfinish = () => spark.remove();
-    }
-  }, { passive: true });
-
-  if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-    let raf = 0;
-    document.addEventListener("pointermove", (event) => {
-      if (raf) return;
-      raf = requestAnimationFrame(() => {
-        document.documentElement.style.setProperty("--pointer-x", `${event.clientX}px`);
-        document.documentElement.style.setProperty("--pointer-y", `${event.clientY}px`);
-        raf = 0;
-      });
-    }, { passive: true });
-  }
-}
-
-function setupLightbox() {
-  const modal = $(".lightbox");
-  const image = $(".lightbox img");
-  const caption = $(".lightbox figcaption");
-  const counter = $(".lightbox-count");
-  let currentItems = [];
-  let index = 0;
-  let previousFocus = null;
-  let touchStartX = 0;
-  const render = () => {
-    const item = currentItems[index];
-    const figure = image.closest("figure");
-    figure.classList.remove("has-missing");
-    image.style.display = "block";
-    image.src = mediaUrl(item.dataset.src);
-    image.alt = item.querySelector("img")?.alt || item.dataset.caption;
-    caption.textContent = item.dataset.caption;
-    counter.textContent = `${String(index + 1).padStart(2, "0")} / ${String(currentItems.length).padStart(2, "0")}`;
-  };
-  image.addEventListener("error", () => {
-    image.style.display = "none";
-    image.closest("figure").classList.add("has-missing");
-  });
-  const open = (item) => {
-    currentItems = $$(".gallery-item", item.closest(".photo-gallery"));
-    index = currentItems.indexOf(item);
-    previousFocus = item;
-    render();
-    modal.classList.add("is-open"); modal.setAttribute("aria-hidden", "false");
-    document.body.classList.add("modal-open"); $(".modal-close", modal).focus();
-  };
-  const close = () => {
-    modal.classList.remove("is-open"); modal.setAttribute("aria-hidden", "true");
-    document.body.classList.remove("modal-open"); image.removeAttribute("src"); previousFocus?.focus();
-  };
-  const step = (direction) => { index = (index + direction + currentItems.length) % currentItems.length; render(); };
-  $("#events-root").addEventListener("click", (event) => { const item = event.target.closest(".gallery-item"); if (item) open(item); });
-  $(".modal-close").addEventListener("click", close);
-  $(".lightbox-prev").addEventListener("click", () => step(-1));
-  $(".lightbox-next").addEventListener("click", () => step(1));
-  modal.addEventListener("click", (event) => { if (event.target === modal) close(); });
-  modal.addEventListener("touchstart", (event) => { touchStartX = event.changedTouches[0].clientX; }, { passive: true });
-  modal.addEventListener("touchend", (event) => { const delta = event.changedTouches[0].clientX - touchStartX; if (Math.abs(delta) > 48) step(delta < 0 ? 1 : -1); }, { passive: true });
-  document.addEventListener("keydown", (event) => {
-    if (!modal.classList.contains("is-open")) return;
-    if (event.key === "Escape") close();
-    if (event.key === "ArrowRight") step(1);
-    if (event.key === "ArrowLeft") step(-1);
+  gsap.set(".door", { transformPerspective: 1200 });
+  gsap.timeline({ scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom bottom", scrub: 1 } })
+    .to(".door.l", { rotationY: 100 }, 0)
+    .to(".door.r", { rotationY: -100 }, 0)
+    .to(".cue", { opacity: 0, duration: .1 }, 0);
+  $$(".ch").forEach((s, i) => {
+    const side = i % 2 ? 1 : -1;
+    const through = { trigger: s, start: "top bottom", end: "bottom top", scrub: 1 };
+    gsap.fromTo($(".drift", s), { y: 50, scale: .85 }, { y: -30, scale: 1, ease: "none", scrollTrigger: through });
+    gsap.from($(".copy", s).children, { y: 70, x: side * 30, opacity: 0, stagger: .12, scrollTrigger: { trigger: $(".copy", s), start: "top 95%", end: "top 45%", scrub: 1 } });
   });
 }
 
-function setupVideo() {
-  const inline = $(".ring-video");
-  const playButton = $(".video-controls");
-  const modal = $(".video-modal");
-  if (!inline || !playButton) return;
-  const modalVideo = $(".video-modal video");
-  const syncButton = () => { playButton.textContent = inline.paused ? "▶" : "Ⅱ"; playButton.setAttribute("aria-label", inline.paused ? "Play ring ceremony video" : "Pause ring ceremony video"); };
-  const playInline = () => {
-    inline.muted = true;
-    const promise = inline.play();
-    if (promise?.catch) promise.catch(() => syncButton());
-  };
-  playButton.addEventListener("click", (event) => { event.stopPropagation(); if (inline.paused) playInline(); else inline.pause(); });
-  inline.addEventListener("click", () => openModal());
-  inline.addEventListener("play", syncButton); inline.addEventListener("pause", syncButton);
-  const videoObserver = "IntersectionObserver" in window ? new IntersectionObserver((entries) => entries.forEach((entry) => {
-    if (entry.isIntersecting && entry.intersectionRatio > .35 && !modal.classList.contains("is-open")) playInline();
-    else inline.pause();
-  }), { threshold: [.1, .35, .7] }) : null;
-  videoObserver?.observe(inline);
-  if (!videoObserver) playButton.hidden = false;
-  document.addEventListener("visibilitychange", () => { if (document.hidden) inline.pause(); });
-  function openModal() {
-    modalVideo.src = inline.currentSrc || inline.src;
-    modalVideo.load();
-    modalVideo.muted = false;
-    modal.classList.add("is-open"); modal.setAttribute("aria-hidden", "false"); document.body.classList.add("modal-open");
-    inline.pause();
-    const startPlayback = () => {
-      if (inline.currentTime > 0) {
-        try { modalVideo.currentTime = inline.currentTime; } catch { /* Wait for metadata if seek is not ready yet. */ }
-      }
-      const promise = modalVideo.play();
-      if (promise?.catch) promise.catch(() => {});
-    };
-    if (modalVideo.readyState >= HTMLMediaElement.HAVE_METADATA) startPlayback();
-    else modalVideo.addEventListener("loadedmetadata", startPlayback, { once: true });
-    $(".video-modal-close").focus();
-  }
-  function closeModal() {
-    modalVideo.pause(); modalVideo.removeAttribute("src"); modalVideo.load();
-    modal.classList.remove("is-open"); modal.setAttribute("aria-hidden", "true"); document.body.classList.remove("modal-open");
-    inline.play().catch(() => {}); playButton.focus();
-  }
-  $(".video-modal-close").addEventListener("click", closeModal);
-  modal.addEventListener("click", (event) => { if (event.target === modal) closeModal(); });
-  document.addEventListener("keydown", (event) => { if (event.key === "Escape" && modal.classList.contains("is-open")) closeModal(); });
-}
+/* Lettering always fits inside the phone screen */
+const fit = () => $$(".drift").forEach(d => {
+  d.style.fontSize = "80px";
+  d.style.fontSize = Math.min(96, 80 * (d.parentElement.clientWidth - 40) / d.offsetWidth) + "px";
+});
+document.fonts.ready.then(fit);
+addEventListener("resize", fit);
 
-function setupMusic() {
-  const audio = $("#wedding-audio");
-  const button = $(".music-toggle");
-  audio.preload = "metadata";
-  audio.src = mediaUrl(weddingConfig.media.music);
-  audio.addEventListener("canplay", () => { button.hidden = false; button.classList.add("is-available"); }, { once: true });
-  audio.addEventListener("error", () => { button.hidden = true; }, { once: true });
-  button.addEventListener("click", async () => {
-    if (audio.paused) {
-      try { await audio.play(); button.classList.add("is-playing"); button.setAttribute("aria-label", "Pause wedding music"); button.title = "Pause wedding music"; }
-      catch { button.classList.remove("is-playing"); }
-    } else { audio.pause(); button.classList.remove("is-playing"); button.setAttribute("aria-label", "Play wedding music"); button.title = "Play wedding music"; }
-  });
-}
+/* Song: tries at once; phones only allow sound after the first tap */
+const song = new Audio(SONG), sound = $(".sound");
+song.loop = true;
+let muted = false;
+const label = () => { sound.textContent = song.paused ? "♪ Play" : "❚❚ Pause"; };
+const play = () => { if (!muted && song.paused) song.play().catch(() => {}); };
+song.onplay = song.onpause = label;
+play();
+["pointerup", "touchend", "keydown"].forEach(e => addEventListener(e, ev => { if (ev.target !== sound) play(); }, { passive: true }));
+sound.onclick = () => { muted = !song.paused; muted ? song.pause() : play(); };
+document.addEventListener("visibilitychange", () => document.hidden ? song.pause() : play());
+$(".cue").onclick = () => $("#us").scrollIntoView({ behavior: calm ? "auto" : "smooth" });
 
-function init() {
-  const { bride, groom } = weddingConfig.couple;
-  const heroNames = $$("#hero-title span");
-  if (heroNames[0]) heroNames[0].textContent = bride;
-  if (heroNames[1]) heroNames[1].textContent = groom;
-  $(".closing h2").innerHTML = `${escapeHTML(bride)} <i>&amp;</i> ${escapeHTML(groom)}`;
-  $(".closing small").textContent = `Made with love to celebrate ${bride} & ${groom}.`;
-  $(".wordmark span").innerHTML = `${escapeHTML(bride.toUpperCase())} <i>&amp;</i> ${escapeHTML(groom.toUpperCase())}`;
-  document.querySelector("meta[name='description']")?.setAttribute("content", `A cinematic Bengali wedding story celebrating ${bride} and ${groom}.`);
-  document.title = `${bride} & ${groom} — A Wedding Story`;
-  splitHeroNames();
-  mountEvents();
-  setupLoaderAndHero();
-  setupNavigation();
-  setupScrollFeatures();
-  setupRevealAnimations();
-  setupLightbox();
-  setupVideo();
-  setupMusic();
-  setupInteractionEffects();
-}
+/* Photo credits */
+$(".credits div").innerHTML = Object.values(BACKGROUNDS).filter(f => !f.includes("/")).map(f => `<a href="${commons}File:${encodeURIComponent(f)}" target="_blank" rel="noopener">${f}</a>`).join("");
 
-document.addEventListener("DOMContentLoaded", init, { once: true });
+/* Flower garlands, drawn in code so they load instantly */
+const garlands = (lengths, colours) => `<svg viewBox="0 0 360 300" preserveAspectRatio="xMidYMin meet"><path d="M0 4H360" stroke="#e2bd72" stroke-width="5"/>${lengths.map((n, i) => {
+  const x = 12 + i * (336 / (lengths.length - 1));
+  return `<g class="sway" style="animation-delay:-${i * .7}s">${Array.from({ length: n }, (_, k) => `<circle cx="${x}" cy="${14 + k * 13}" r="6.5" fill="${colours[k % colours.length]}"/>`).join("")}<path d="M${x} ${14 + n * 13}q-9 12 0 24q9-12 0-24" fill="#2f7d3b"/></g>`;
+}).join("")}</svg>`;
+const diya = `<svg class="diya" viewBox="0 0 60 60"><path class="flame" d="M30 6q14 18 0 27q-14-9 0-27" fill="#ffc53d"/><path d="M4 34h52q-6 22-26 22T4 34" fill="#b5562a" stroke="#e2bd72" stroke-width="2"/></svg>`;
+$(".names").insertAdjacentHTML("beforebegin", `<div class="deco arch" aria-hidden="true"></div>`);
+$(".stage").insertAdjacentHTML("beforeend", `<div class="deco toran" aria-hidden="true">${garlands([14,9,6,4,3,4,6,9,14], ["#f59a0b","#ffc21c","#f59a0b","#fff4dc"])}${diya}${diya}</div>`);
+$("#us .bg").innerHTML = garlands([19,13,17,8,6,8,17,13,19], ["#fff8e8","#fff8e8","#fff8e8","#c8102e"]);
