@@ -28,7 +28,7 @@ const chapters = [
   ["briddhi","Briddhi","Blessings first","বৃদ্ধি","29 January 2027<br>8:00 AM onwards","Lamps, alpana and the blessings of those who came before.","#4d0910","#4d0910","#fff4dc",{}],
   ["haldi","Haldi","Wrapped in sunshine","গায়ে হলুদ","29 January 2027<br>10:00 AM onwards","Turmeric, marigolds and a morning full of colour.","#5a2e00","#5a2e00","#fff1a8",{}],
   ["wedding","Wedding","The grand wedding","শুভ বিবাহ","29 January 2027<br>6:30 PM onwards<br>Satyajit Ray Park, Baishnabghata Patuli Township","Conch shells, the sacred fire and two lives become one.","#52050f","#52050f","#ffcf5c",{map:maps("Satyajit Ray Park, Baishnabghata Patuli Township, Kolkata")}],
-  ["reception","Reception","An evening of elegance","বউভাত ও সংবর্ধনা","31 January 2027<br>7:00 PM onwards<br>Bally Deshbandhu Club, 368 GT Road, Bali, Howrah 711201","Come celebrate under soft lights and flowers.","#3f1c26","#3f1c26","#fff9ef",{map:maps("Bali Deshbandhu Club, 368 GT Road, Bali, Howrah 711201")}]
+  ["reception","Reception","An evening of elegance","বউভাত ও সংবর্ধনা","31 January 2027<br>7:00 PM onwards<br>Bally Deshbandhu Club, 368 GT Road, Bally, Howrah 711201","Come celebrate under soft lights and flowers.","#3f1c26","#3f1c26","#fff9ef",{map:maps("Bali Deshbandhu Club, 368 GT Road, Bally, Howrah 711201")}]
 ];
 
 const $ = (s, el = document) => el.querySelector(s);
