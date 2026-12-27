@@ -13,7 +13,7 @@ const BACKGROUNDS = {
   reception: "Chandelier about 1700 - Getty collection 88.DH.17.jpg"
 };
 const commons = "https://commons.wikimedia.org/wiki/";
-const src = f => f.includes("/") ? f : `${commons}Special:FilePath/${encodeURIComponent(f)}?width=800`;
+const src = f => f.includes("/") ? f : `${commons}Special:FilePath/${encodeURIComponent(f)}?width=500`;
 const photos = (folder, name) => [1,2,3,4,5,6].map(n => `assets/images/${folder}/${name}-${n}.jpg`);
 const video = name => `assets/videos/${name}.mp4`;
 const maps = q => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
@@ -46,13 +46,48 @@ $("main").innerHTML = chapters.map(([id,, title, bn, when, text, a, b, petal, x]
 </section>`).join("");
 document.addEventListener("error", e => { if (e.target.matches?.(".strip img")) e.target.replaceWith("Your photo"); }, true);
 
-/* Endless photo ribbons: always moving, tap to open */
+/* Endless photo ribbons: each photo that leaves on the left rejoins on the right */
 $$(".strip").forEach(strip => {
   const track = document.createElement("div");
   track.className = "track";
+  [...strip.children].forEach((c, i) => c.classList.toggle("low", i % 2 === 1));
   track.append(...strip.children);
   [...track.children].forEach(c => track.append(c.cloneNode(true)));
   strip.append(track);
+  let offset = 0, last = 0, frame = 0;
+  let x = null, moved = 0, dragging = false;
+  // move by any distance, either way, rotating photos so there is no end
+  const move = distance => {
+    offset += distance;
+    let width;
+    while ((width = track.firstElementChild.offsetWidth + 14) > 14 && offset >= width) { offset -= width; track.append(track.firstElementChild); }
+    while (offset < 0) { track.prepend(track.lastElementChild); offset += track.firstElementChild.offsetWidth + 14; }
+    track.style.transform = `translate3d(${-offset}px,0,0)`;
+  };
+  strip.addEventListener("pointerdown", e => { x = e.clientX; moved = 0; dragging = true; });
+  addEventListener("pointermove", e => {
+    if (!dragging) return;
+    moved += Math.abs(e.clientX - x);
+    move(x - e.clientX);
+    x = e.clientX;
+  });
+  ["pointerup", "pointercancel"].forEach(type => addEventListener(type, () => dragging = false));
+  // a swipe must not open the photo; a tap still does
+  strip.addEventListener("click", e => { if (moved > 8) e.stopPropagation(); moved = 0; });
+  strip.addEventListener("dragstart", e => e.preventDefault());
+  const step = now => {
+    if (!(dragging && moved > 8) && !$("dialog").open) move(Math.min(now - (last || now), 50) * .04);
+    last = now;
+    frame = requestAnimationFrame(step);
+  };
+  // load and move only when the ribbon is close to the screen
+  new IntersectionObserver(([entry]) => {
+    cancelAnimationFrame(frame);
+    last = 0;
+    if (!entry.isIntersecting) return;
+    $$("img", track).forEach(img => img.loading = "eager");
+    if (!calm) frame = requestAnimationFrame(step);
+  }, { rootMargin: "60% 0px" }).observe(strip);
 });
 
 /* Fullscreen photo and film */
@@ -132,7 +167,7 @@ addEventListener("resize", fit);
 const song = new Audio(SONG);
 song.loop = true;
 const play = () => { if (song.paused) song.play().catch(() => {}); };
-play();
+addEventListener("load", play);
 ["pointerup", "touchend", "click", "keydown"].forEach(e => addEventListener(e, play, { passive: true }));
 document.addEventListener("visibilitychange", () => document.hidden ? song.pause() : play());
 /* The button opens the gate slowly and stops on the names */
@@ -149,8 +184,6 @@ $(".cue").onclick = () => {
   });
 };
 
-/* Photo credits */
-$(".credits div").innerHTML = Object.values(BACKGROUNDS).filter(f => !f.includes("/")).map(f => `<a href="${commons}File:${encodeURIComponent(f)}" target="_blank" rel="noopener">${f}</a>`).join("");
 
 /* Flower garlands, drawn in code so they load instantly */
 const garlands = (lengths, colours) => `<svg viewBox="0 0 360 300" preserveAspectRatio="xMidYMin meet"><path d="M0 4H360" stroke="#e2bd72" stroke-width="5"/>${lengths.map((n, i) => {

@@ -93,3 +93,15 @@ footer h2{font-size:34px}
 #us{background:radial-gradient(ellipse at 50% 55%,#7a1a3a,#3d0a12 75%)}
 #us .bg::after{display:none}
 #us .bg svg{width:100%;height:auto;margin-top:25svh;opacity:.55}
+/* Tighter spacing between chapters */
+.ch{min-height:100svh;margin-top:-18svh;padding-top:20svh;padding-bottom:18svh;-webkit-mask-image:linear-gradient(#0000,#000 18svh);mask-image:linear-gradient(#0000,#000 18svh)}
+.ch:last-child{padding-bottom:24svh;-webkit-mask-image:linear-gradient(#0000,#000 18svh,#000 calc(100% - 14svh),#0000);mask-image:linear-gradient(#0000,#000 18svh,#000 calc(100% - 14svh),#0000)}
+
+/* Endless ribbon */
+.track{animation:none;will-change:transform}
+.strip button:nth-child(even){translate:none}
+.strip button.low{translate:0 16px}
+
+/* Swipeable ribbons */
+.strip{overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.strip img{-webkit-user-drag:none;-webkit-touch-callout:none}
