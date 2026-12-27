@@ -129,15 +129,11 @@ document.fonts.ready.then(fit);
 addEventListener("resize", fit);
 
 /* Song: tries at once; phones only allow sound after the first tap */
-const song = new Audio(SONG), sound = $(".sound");
+const song = new Audio(SONG);
 song.loop = true;
-let muted = false;
-const label = () => { sound.textContent = song.paused ? "♪ Play" : "❚❚ Pause"; };
-const play = () => { if (!muted && song.paused) song.play().catch(() => {}); };
-song.onplay = song.onpause = label;
+const play = () => { if (song.paused) song.play().catch(() => {}); };
 play();
-["pointerup", "touchend", "keydown"].forEach(e => addEventListener(e, ev => { if (ev.target !== sound) play(); }, { passive: true }));
-sound.onclick = () => { muted = !song.paused; muted ? song.pause() : play(); };
+["pointerup", "touchend", "click", "keydown"].forEach(e => addEventListener(e, play, { passive: true }));
 document.addEventListener("visibilitychange", () => document.hidden ? song.pause() : play());
 /* The button opens the gate slowly and stops on the names */
 $(".cue").onclick = () => {
