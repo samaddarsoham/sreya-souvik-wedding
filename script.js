@@ -139,7 +139,19 @@ play();
 ["pointerup", "touchend", "keydown"].forEach(e => addEventListener(e, ev => { if (ev.target !== sound) play(); }, { passive: true }));
 sound.onclick = () => { muted = !song.paused; muted ? song.pause() : play(); };
 document.addEventListener("visibilitychange", () => document.hidden ? song.pause() : play());
-$(".cue").onclick = () => $("#us").scrollIntoView({ behavior: calm ? "auto" : "smooth" });
+/* The button opens the gate slowly and stops on the names */
+$(".cue").onclick = () => {
+  if (calm) return $("#us").scrollIntoView();
+  const from = scrollY, to = $(".hero").offsetHeight - $(".stage").offsetHeight, start = performance.now();
+  let stopped = false;
+  ["touchstart", "wheel"].forEach(e => addEventListener(e, () => stopped = true, { once: true, passive: true }));
+  requestAnimationFrame(function step(now) {
+    if (stopped) return;
+    const t = Math.min(1, Math.max(0, (now - start) / 3500));
+    scrollTo(0, from + (to - from) * (.5 - Math.cos(Math.PI * t) / 2));
+    if (t < 1) requestAnimationFrame(step);
+  });
+};
 
 /* Photo credits */
 $(".credits div").innerHTML = Object.values(BACKGROUNDS).filter(f => !f.includes("/")).map(f => `<a href="${commons}File:${encodeURIComponent(f)}" target="_blank" rel="noopener">${f}</a>`).join("");
