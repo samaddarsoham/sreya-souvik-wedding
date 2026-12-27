@@ -97,17 +97,19 @@ document.addEventListener("click", e => {
   if (photo) view.innerHTML = `<img src="${photo.dataset.full}" alt="Photograph">`;
   else if (film) view.innerHTML = `<video src="${film.dataset.src}" controls autoplay playsinline></video>`;
   else return;
+  if (film) song.pause();
   dialog.showModal();
 });
 $("button", dialog).onclick = () => dialog.close();
-dialog.onclose = () => view.innerHTML = "";
+dialog.onclose = () => { view.innerHTML = ""; play(); };
 
 /* Lazy video */
 const films = new IntersectionObserver(list => list.forEach(({ target: v, isIntersecting }) => {
   if (!isIntersecting) return v.pause();
   if (!v.src) v.src = v.dataset.src;
   if (!calm) v.play().catch(() => {});
-}));
+}), { rootMargin: "150% 0px" });
+$$(".film").forEach(v => { v.poster = "assets/images/ring/ring-poster.jpg"; v.preload = "auto"; });
 $$("video[data-src]").forEach(v => { v.onloadeddata = () => v.classList.add("on"); films.observe(v); });
 
 /* Chapter dock and petal colour */
@@ -166,7 +168,7 @@ addEventListener("resize", fit);
 /* Song: tries at once; phones only allow sound after the first tap */
 const song = new Audio(SONG);
 song.loop = true;
-const play = () => { if (song.paused) song.play().catch(() => {}); };
+const play = () => { if (!$("dialog video") && song.paused) song.play().catch(() => {}); };
 addEventListener("load", play);
 ["pointerup", "touchend", "click", "keydown"].forEach(e => addEventListener(e, play, { passive: true }));
 document.addEventListener("visibilitychange", () => document.hidden ? song.pause() : play());
